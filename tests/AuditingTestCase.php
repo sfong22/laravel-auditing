@@ -12,6 +12,7 @@ use OwenIt\Auditing\Resolvers\UserResolver;
 class AuditingTestCase extends TestCase
 {
     protected bool $auditingEnabled = true;
+    protected bool $auditTaggingEnabled = false;
 
     /**
      * {@inheritdoc}
@@ -48,6 +49,7 @@ class AuditingTestCase extends TestCase
         $app['config']->set('audit.queue.enable', true);
 
         $app['config']->set('audit.enabled', $this->auditingEnabled);
+        $app['config']->set('audit.tag_enabled', $this->auditTaggingEnabled);
     }
 
     /**

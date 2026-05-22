@@ -32,13 +32,18 @@ class AuditingServiceProvider extends ServiceProvider
             return;
         }
 
+        Event::listen(AuditCustom::class, RecordCustomAudit::class);
+        Event::listen(DispatchAudit::class, ProcessDispatchAudit::class);
+        
+        if (! $this->app->make('config')->get('audit.tag_enabled', true)) {
+            return;
+        }
+
         $this->app->bind(
             \OwenIt\Auditing\Contracts\AuditTag::class,
             \OwenIt\Auditing\Models\AuditTag::class
         );
 
-        Event::listen(AuditCustom::class, RecordCustomAudit::class);
-        Event::listen(DispatchAudit::class, ProcessDispatchAudit::class);
         Event::listen(Audited::class, ProcessAuditTags::class);
     }
 
