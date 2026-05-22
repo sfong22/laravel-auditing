@@ -3,7 +3,9 @@
 namespace OwenIt\Auditing\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
+use OwenIt\Auditing\Contracts\AuditTag;
 
 /**
  * @property string $tags
@@ -45,5 +47,10 @@ class Audit extends Model implements \OwenIt\Auditing\Contracts\Audit
     public function getSerializedDate(\DateTimeInterface $date): string
     {
         return $this->serializeDate($date);
+    }
+
+    public function auditTags(): BelongsToMany
+    {
+        return $this->belongsToMany(app(AuditTag::class)::class);
     }
 }

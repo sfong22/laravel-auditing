@@ -3,6 +3,7 @@
 return [
 
     'enabled' => env('AUDITING_ENABLED', true),
+    'tag_enabled' => env('AUDIT_TAGGING_ENABLED', false),
 
     /*
     |--------------------------------------------------------------------------
