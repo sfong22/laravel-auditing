@@ -8,8 +8,11 @@ use OwenIt\Auditing\Console\AuditDriverCommand;
 use OwenIt\Auditing\Console\AuditResolverCommand;
 use OwenIt\Auditing\Console\InstallCommand;
 use OwenIt\Auditing\Contracts\Auditor;
+use OwenIt\Auditing\Contracts\AuditTag;
 use OwenIt\Auditing\Events\AuditCustom;
+use OwenIt\Auditing\Events\Audited;
 use OwenIt\Auditing\Events\DispatchAudit;
+use OwenIt\Auditing\Listeners\ProcessAuditTags;
 use OwenIt\Auditing\Listeners\ProcessDispatchAudit;
 use OwenIt\Auditing\Listeners\RecordCustomAudit;
 
@@ -31,6 +34,17 @@ class AuditingServiceProvider extends ServiceProvider
 
         Event::listen(AuditCustom::class, RecordCustomAudit::class);
         Event::listen(DispatchAudit::class, ProcessDispatchAudit::class);
+        
+        if (! $this->app->make('config')->get('audit.tag_enabled', true)) {
+            return;
+        }
+
+        $this->app->bind(
+            \OwenIt\Auditing\Contracts\AuditTag::class,
+            \OwenIt\Auditing\Models\AuditTag::class
+        );
+
+        Event::listen(Audited::class, ProcessAuditTags::class);
     }
 
     /**

@@ -14,6 +14,7 @@ use OwenIt\Auditing\Events\Audited;
 use OwenIt\Auditing\Events\Auditing;
 use OwenIt\Auditing\Exceptions\AuditingException;
 use OwenIt\Auditing\Models\Audit;
+use OwenIt\Auditing\Models\AuditTag;
 use OwenIt\Auditing\Tests\AuditingTestCase;
 use OwenIt\Auditing\Tests\fixtures\TenantResolver;
 use OwenIt\Auditing\Tests\Models\Article;
@@ -1017,5 +1018,16 @@ class AuditingTest extends AuditingTestCase
         $this->assertSame($group->getKey(), $attachedGroup);
         $this->assertSame(1, $detachedGroups);
         $this->assertGreaterThan($no_of_audits_before, $no_of_audits_after);
+    }
+
+    public function test_it_will_generate_tags_with_audit_tagging_disabled()
+    {
+        $this->app['config']->set('AUDIT_TAGGING_ENABLED', false);
+
+        $user = User::factory()->create();
+        $audit = $user->audits()->first();
+
+        $this->assertNotNull($audit);
+        $this->assertSame($user->first_name, $audit->tags);
     }
 }

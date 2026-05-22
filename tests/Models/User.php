@@ -35,4 +35,11 @@ class User extends Model implements Auditable, Authenticatable
     {
         return $this->belongsToMany(Group::class, 'group_members', 'user_id', 'group_id')->using(GroupMember::class)->withPivot('id','role');
     }
+
+    public function generateTags(): array
+    {
+        return [
+            $this->first_name,
+        ];
+    }
 }

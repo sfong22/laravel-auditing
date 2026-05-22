@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        $connection = config('audit.drivers.database.connection', config('database.default'));
+        $table = 'audit_tags';
+
+        Schema::connection($connection)->create($table, function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('tag')->nullable();
+            $table->timestamps();
+
+            $table->unique(['tag']);
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        $connection = config('audit.drivers.database.connection', config('database.default'));
+        $table = config('audit.drivers.database.tag_table', 'audit_tags');
+
+        Schema::connection($connection)->drop($table);
+    }
+};
